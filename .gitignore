@@ -1,0 +1,21 @@
+# Godot generated files
+.godot/
+/android/
+
+# AI models
+*.gguf
+/models/*
+!/models/.gitkeep
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Exported builds
+/builds/
+/exports/
+
+# Operating system files
+.DS_Store
+Thumbs.db

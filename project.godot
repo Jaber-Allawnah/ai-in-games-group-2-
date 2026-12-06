@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="AI in Games - Group 2"
+run/main_scene="uid://cl3r3vfihej4p"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+AIService="*uid://cjv2uvm1ar2nr"
+RAGService="*uid://caxwqe2kkx326"
 
 [display]
 

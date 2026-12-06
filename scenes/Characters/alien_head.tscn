@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dft11hyh6xxxi"]
+
+[ext_resource type="Texture2D" uid="uid://dw347wu5a4785" path="res://assets/sprites/alien head.png" id="1_2vvmb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6rpr"]
+atlas = ExtResource("1_2vvmb")
+region = Rect2(0, 0, 554, 554)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qxvq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6rpr")
+}],
+"loop": 1,
+"name": &"blinking",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ueswr"]
+radius = 77.00649
+
+[node name="AlienHead" type="Node2D" unique_id=2067565648]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1202873925]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2135459861]
+position = Vector2(360.00003, 172)
+scale = Vector2(0.29783395, 0.29963908)
+sprite_frames = SubResource("SpriteFrames_1qxvq")
+animation = &"blinking"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=317345083]
+position = Vector2(358, 175)
+shape = SubResource("CircleShape2D_ueswr")

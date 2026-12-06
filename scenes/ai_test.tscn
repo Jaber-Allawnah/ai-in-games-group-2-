@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cl3r3vfihej4p"]
+
+[ext_resource type="Script" uid="uid://dp25mw236os73" path="res://scenes/ai_test.gd" id="1"]
+
+[node name="AITest" type="Control" unique_id=1697266650]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1196353666]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 520.0
+offset_bottom = 150.0
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=861111205]
+layout_mode = 2
+text = "Loading AI..."
+autowrap_mode = 2
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer" unique_id=1009896072]
+layout_mode = 2
+placeholder_text = "Ask Astro a question..."
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=632104807]
+layout_mode = 2
+text = "Send"

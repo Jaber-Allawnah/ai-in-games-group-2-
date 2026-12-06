@@ -1,0 +1,10 @@
+
+The game is a 2D space platformer.
+The player is an astronaut.
+Astronaut spacesuits can have different colors.
+Green aliens are enemies in the game.
+The player should avoid spikes and enemies.
+The game contains platforms and obstacles.
+Astro is the AI assistant for the game.
+The player can ask Astro for help using the AI button.
+The exact conditions for winning the game are not yet known.

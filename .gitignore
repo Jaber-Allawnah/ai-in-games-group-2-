@@ -7,6 +7,9 @@
 /models/*
 !/models/.gitkeep
 
+# NobodyWho plugin (large native binaries; install locally, see README)
+/addons/nobodywho/
+
 # Secrets
 .env
 .env.*

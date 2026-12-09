@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://cayxg7linoop1"]
+
+[ext_resource type="Texture2D" uid="uid://da5aiem04smvm" path="res://assets/sprites/heart-Photoroom.png" id="1_0jeyp"]
+[ext_resource type="Texture2D" uid="uid://dw347wu5a4785" path="res://assets/sprites/alien head.png" id="2_cg4gw"]
+[ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="3_xh8q5"]
+[ext_resource type="Texture2D" uid="uid://dk1nc0a8akuwy" path="res://assets/sprites/robot-Photoroom.png" id="4_h03ao"]
+[ext_resource type="Texture2D" uid="uid://dv13g1d0tvg54" path="res://assets/sprites/pause.png" id="5_7wvwv"]
+
+[node name="Hud" type="CanvasLayer" unique_id=1870752408]
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=552490909]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 0
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer" unique_id=648051679]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 37
+
+[node name="Lives Container" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=1690313467]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = -19
+
+[node name="heart1" type="TextureRect" parent="MarginContainer/TopBar/Lives Container" unique_id=302449262]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(70, 40)
+layout_mode = 2
+texture = ExtResource("1_0jeyp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="heart2" type="TextureRect" parent="MarginContainer/TopBar/Lives Container" unique_id=916065351]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(70, 40)
+layout_mode = 2
+texture = ExtResource("1_0jeyp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="heart3" type="TextureRect" parent="MarginContainer/TopBar/Lives Container" unique_id=834433547]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(70, 40)
+layout_mode = 2
+texture = ExtResource("1_0jeyp")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Alien Container" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=136102781]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Alien Head" type="TextureRect" parent="MarginContainer/TopBar/Alien Container" unique_id=819145395]
+custom_minimum_size = Vector2(70, 70)
+custom_maximum_size = Vector2(90, 70)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_cg4gw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/TopBar/Alien Container" unique_id=1568031629]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_xh8q5")
+theme_override_font_sizes/font_size = 40
+text = "0"
+
+[node name="spacer" type="Control" parent="MarginContainer/TopBar" unique_id=1435916887]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Timer" type="Label" parent="MarginContainer/TopBar" unique_id=1399252356]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_xh8q5")
+theme_override_font_sizes/font_size = 45
+text = "00:00"
+
+[node name="spacer2" type="Control" parent="MarginContainer/TopBar" unique_id=1151878651]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="buttons container" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=1908237928]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="AiHelperButton" type="TextureButton" parent="MarginContainer/TopBar/buttons container" unique_id=940422017]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(110, 110)
+layout_mode = 2
+texture_normal = ExtResource("4_h03ao")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PauseButton" type="TextureButton" parent="MarginContainer/TopBar/buttons container" unique_id=1063081017]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture_normal = ExtResource("5_7wvwv")
+ignore_texture_size = true
+stretch_mode = 5

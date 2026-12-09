@@ -1,35 +1,56 @@
 [gd_scene format=3 uid="uid://dft11hyh6xxxi"]
 
-[ext_resource type="Texture2D" uid="uid://dw347wu5a4785" path="res://assets/sprites/alien head.png" id="1_2vvmb"]
+[ext_resource type="Script" path="res://scripts/alien_head.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dt514qy0lj5sd" path="res://assets/sprites/alien head animation-Photoroom.png" id="2_sheet"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o6rpr"]
-atlas = ExtResource("1_2vvmb")
-region = Rect2(0, 0, 554, 554)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0"]
+atlas = ExtResource("2_sheet")
+region = Rect2(25, 335, 240, 300)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_1qxvq"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
+atlas = ExtResource("2_sheet")
+region = Rect2(270, 335, 240, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
+atlas = ExtResource("2_sheet")
+region = Rect2(514, 335, 240, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
+atlas = ExtResource("2_sheet")
+region = Rect2(760, 335, 240, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_blink"]
 animations = [{
 "frames": [{
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_0")
+}, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o6rpr")
+"texture": SubResource("AtlasTexture_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3")
 }],
-"loop": 1,
-"name": &"blinking",
-"speed": 5.0
+"loop": true,
+"name": &"blink",
+"speed": 8.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ueswr"]
-radius = 77.00649
+[sub_resource type="CircleShape2D" id="CircleShape2D_head"]
+radius = 23.0
 
-[node name="AlienHead" type="Node2D" unique_id=2067565648]
+[node name="AlienHead" type="Area2D" unique_id=2067565648]
+script = ExtResource("1_script")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1202873925]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2135459861]
+scale = Vector2(0.21, 0.21)
+sprite_frames = SubResource("SpriteFrames_blink")
+animation = &"blink"
+autoplay = "blink"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=2135459861]
-position = Vector2(360.00003, 172)
-scale = Vector2(0.29783395, 0.29963908)
-sprite_frames = SubResource("SpriteFrames_1qxvq")
-animation = &"blinking"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=317345083]
-position = Vector2(358, 175)
-shape = SubResource("CircleShape2D_ueswr")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=317345083]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_head")

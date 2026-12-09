@@ -5,8 +5,10 @@
 [ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="3_xh8q5"]
 [ext_resource type="Texture2D" uid="uid://dk1nc0a8akuwy" path="res://assets/sprites/robot-Photoroom.png" id="4_h03ao"]
 [ext_resource type="Texture2D" uid="uid://dv13g1d0tvg54" path="res://assets/sprites/pause.png" id="5_7wvwv"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="6_hud"]
 
-[node name="Hud" type="CanvasLayer" unique_id=1870752408]
+[node name="Hud" type="CanvasLayer" unique_id=1870752408 groups=["hud"]]
+script = ExtResource("6_hud")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=552490909]
 anchors_preset = 15
@@ -108,3 +110,6 @@ layout_mode = 2
 texture_normal = ExtResource("5_7wvwv")
 ignore_texture_size = true
 stretch_mode = 5
+
+[node name="SecondTimer" type="Timer" parent="." unique_id=1600000001]
+autostart = true

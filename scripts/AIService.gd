@@ -9,18 +9,13 @@ const MODEL_PATH = "res://models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 const UNKNOWN_RESPONSE = "I don't have that information yet."
 const UNRELATED_RESPONSE = "I can only help you with your space mission!"
 
+# Questions listed here are answered with UNKNOWN_RESPONSE without asking the model.
+# Winning, levels and controls are now in knowledge/game_info.txt, so they were removed.
+# Add a topic here only if the game really has no information about it yet.
 const UNKNOWN_TOPICS = [
-	"win the game",
-	"beat the game",
-	"winning conditions",
-	"how to win",
-	"how can i win",
-	"how do i win",
-	"how many levels",
-	"number of levels",
-	"mission objectives",
-	"keyboard shortcuts",
-	"game controls"
+	"save my progress",
+	"save the game",
+	"save progress",
 ]
 
 const SYSTEM_PROMPT = """
@@ -40,16 +35,16 @@ STRICT RULES:
 
 Examples:
 
-Game information: Green aliens are enemies.
+Game information: Green alien heads are collectibles, not enemies.
 Question: What are the green aliens?
-Answer: Green aliens are enemies.
+Answer: Green alien heads are collectibles, not enemies.
 
-Game information: Astronaut spacesuits can have different colors.
+Game information: Astronaut spacesuits come in four colors: white, blue, red and yellow.
 Question: What color is the astronaut?
-Answer: Astronaut spacesuits can have different colors.
+Answer: The astronaut can be white, blue, red or yellow.
 
-Game information: The exact conditions for winning the game are not yet known.
-Question: How can I win the game?
+Game information: The game has 3 levels.
+Question: Can I save my progress?
 Answer: I don't have that information yet.
 """
 

@@ -1,10 +1,30 @@
-
 The game is a 2D space platformer.
 The player is an astronaut.
-Astronaut spacesuits can have different colors.
-Green aliens are enemies in the game.
-The player should avoid spikes and enemies.
-The game contains platforms and obstacles.
+Astronaut spacesuits come in four colors: white, blue, red and yellow.
+The player chooses the astronaut color in the main menu.
+The game controls are: A to move left, D to move right, W or Space to jump, and S to flip gravity.
+Press A to move left and D to move right.
+Press W or Space to jump.
+Press S to flip gravity, so the astronaut falls up and walks on the ceiling.
+Gravity can only be flipped while the astronaut is standing on the floor or the ceiling.
+Press S again to flip gravity back to normal.
+Spikes are deadly and kill the astronaut.
+Green liquid is deadly everywhere: on the floor, on platforms and on the ceiling.
+Falling into a pit kills the astronaut.
+There are no enemies or bosses in the game; the dangers are spikes, green liquid and pits.
+Some parts of the ceiling have spikes instead of a ceiling, so flipping gravity under them is dangerous.
+The astronaut has 3 hearts at the start of every level.
+The astronaut loses one heart each time it dies, and the level restarts.
+When all 3 hearts are lost, the game goes back to the main menu.
+Hearts are refilled to 3 when a new level starts.
+Green alien heads are collectibles, not enemies.
+Touching a green alien head collects it and adds 1 to the alien counter at the top of the screen.
+The alien counter goes back to 0 when a level starts or restarts.
+Some alien heads hang near the ceiling and can only be reached by flipping gravity.
+The timer at the top of the screen shows how long the current level has taken, in minutes and seconds.
+The timer goes back to 00:00 when a level starts or restarts.
+To finish a level, reach the green arrow at the right end of the level.
+The game has 3 levels.
+To win the game, finish all 3 levels.
 Astro is the AI assistant for the game.
-The player can ask Astro for help using the AI button.
-The exact conditions for winning the game are not yet known.
+The player can ask Astro for help using the AI button at the top of the screen.

@@ -31,3 +31,8 @@ placeholder_text = "Ask Astro a question..."
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=632104807]
 layout_mode = 2
 text = "Send"
+
+[node name="MicButton" type="Button" parent="VBoxContainer" unique_id=1967483812]
+layout_mode = 2
+text = " Speak🎙️
+"

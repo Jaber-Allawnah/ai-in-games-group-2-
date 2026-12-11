@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_djuqw"]
 [ext_resource type="Texture2D" uid="uid://yelyxxsipoq3" path="res://assets/tilesets/platformerPack_industrial_tilesheet.png" id="2_2bxmg"]
-[ext_resource type="PackedScene" uid="uid://cayxg7linoop1" path="res://scenes/UI/hud.tscn" id="3_2bxmg"]
+[ext_resource type="PackedScene" uid="uid://cayxg7linoop1" path="res://scenes/UI/hud_multiplayer.tscn" id="3_2bxmg"]
 [ext_resource type="PackedScene" uid="uid://bxg7ndrjldtj3" path="res://scenes/Characters/player.tscn" id="3_klhba"]
 [ext_resource type="Script" uid="uid://bhjbl85osf4kx" path="res://scripts/kill_zone.gd" id="5_ifky7"]
 [ext_resource type="Script" uid="uid://bgmsxxjqgms87" path="res://scripts/level_end.gd" id="9_lvlend"]

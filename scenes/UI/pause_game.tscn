@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://cnvkoas2ssax8"]
+
+[ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_hod82"]
+[ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="2_k4ba2"]
+[ext_resource type="FontFile" uid="uid://d2q624m3c0mim" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="3_dut6v"]
+[ext_resource type="Texture2D" uid="uid://bw36oprqmdv51" path="res://assets/ui/PNG/Grey/Double/button_square_header_notch_rectangle_screws.png" id="4_ko880"]
+[ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="5_orqqo"]
+[ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="6_8j4ly"]
+
+[node name="PauseGame" type="Node2D" unique_id=1792320793]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1630758804]
+modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
+position = Vector2(576, 302)
+scale = Vector2(0.4343922, 0.40423575)
+texture = ExtResource("1_hod82")
+
+[node name="Label" type="Label" parent="." unique_id=315939706]
+offset_left = 261.0
+offset_top = 86.0
+offset_right = 895.0
+offset_bottom = 187.0
+theme_override_fonts/font = ExtResource("2_k4ba2")
+theme_override_font_sizes/font_size = 58
+text = "game paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="mission failed" type="Label" parent="." unique_id=2050515498]
+offset_left = 262.0
+offset_top = 185.0
+offset_right = 890.0
+offset_bottom = 225.0
+theme_override_fonts/font = ExtResource("3_dut6v")
+theme_override_font_sizes/font_size = 27
+text = "take a moment, astronaut"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=522280589]
+offset_left = 367.0
+offset_top = 247.0
+offset_right = 784.0
+offset_bottom = 500.0
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="Single Player" type="TextureButton" parent="VBoxContainer" unique_id=2105271333]
+custom_minimum_size = Vector2(400, 90)
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 0
+texture_normal = ExtResource("4_ko880")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/Single Player" unique_id=758017320]
+layout_mode = 0
+offset_left = 197.0
+offset_top = 5.0
+offset_right = 397.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_orqqo")
+theme_override_font_sizes/font_size = 30
+text = "▶️ resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Exit Game" type="TextureButton" parent="VBoxContainer" unique_id=1071388277]
+custom_minimum_size = Vector2(400, 95)
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+texture_normal = ExtResource("6_8j4ly")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/Exit Game" unique_id=797618579]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 4.0
+offset_right = 396.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_orqqo")
+theme_override_font_sizes/font_size = 28
+text = "quit game"
+horizontal_alignment = 1
+vertical_alignment = 1

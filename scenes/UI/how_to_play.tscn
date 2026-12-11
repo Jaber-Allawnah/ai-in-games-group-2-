@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://batsrc0upavgc"]
+
+[ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_ldo88"]
+[ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="2_njjk6"]
+[ext_resource type="Texture2D" uid="uid://dx1tgoksfck4k" path="res://assets/ui/PNG/Grey/Double/bar_square_large.png" id="3_opu06"]
+[ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="4_gwyx3"]
+[ext_resource type="Texture2D" uid="uid://3710rqov4amm" path="res://assets/ui/PNG/Red/Double/button_square_header_small_square.png" id="5_53frg"]
+[ext_resource type="Texture2D" uid="uid://c676cd26oyypi" path="res://assets/ui/PNG/Yellow/Double/button_square_header_small_square.png" id="7_ct1ns"]
+[ext_resource type="Texture2D" uid="uid://cwfvoibv50p5a" path="res://assets/ui/PNG/Blue/Double/button_square_header_small_square.png" id="8_xift5"]
+
+[node name="HowToPlay" type="Node2D" unique_id=1568252064]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1140508134]
+modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
+position = Vector2(576.49994, 324.00003)
+scale = Vector2(0.7962707, 0.5948435)
+texture = ExtResource("1_ldo88")
+
+[node name="Label" type="Label" parent="." unique_id=821449879]
+offset_left = -1.0
+offset_top = 15.0
+offset_right = 1152.0
+offset_bottom = 116.0
+theme_override_fonts/font = ExtResource("2_njjk6")
+theme_override_font_sizes/font_size = 80
+text = "How to play ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="start" type="TextureButton" parent="." unique_id=1065424168]
+offset_left = 363.0
+offset_top = 517.0
+offset_right = 761.0
+offset_bottom = 625.0
+texture_normal = ExtResource("3_opu06")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="start" unique_id=900414956]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 13.0
+offset_right = 378.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_gwyx3")
+theme_override_font_sizes/font_size = 60
+text = "back"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1488979118]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 71.0
+offset_top = 176.0
+offset_right = 1071.0
+offset_bottom = 476.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Level 1" type="TextureButton" parent="HBoxContainer" unique_id=1247758982]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("5_53frg")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="HBoxContainer/Level 1" unique_id=1825882726]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 6.0
+offset_right = 291.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_gwyx3")
+theme_override_font_sizes/font_size = 18
+text = "collect alien heads"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Level 2" type="TextureButton" parent="HBoxContainer" unique_id=1196541116]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("7_ct1ns")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="HBoxContainer/Level 2" unique_id=324343525]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 6.0
+offset_right = 291.0
+offset_bottom = 75.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_gwyx3")
+theme_override_font_sizes/font_size = 19
+text = "caution from danger"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Level 3" type="TextureButton" parent="HBoxContainer" unique_id=14552844]
+custom_minimum_size = Vector2(300, 300)
+custom_maximum_size = Vector2(300, 300)
+layout_mode = 2
+texture_normal = ExtResource("8_xift5")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="HBoxContainer/Level 3" unique_id=1577267810]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 292.0
+offset_bottom = 79.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_gwyx3")
+theme_override_font_sizes/font_size = 23
+text = "use gravity flip"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true

@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dxrjcpyf15dpu"]
+
+[ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_25bb8"]
+[ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="2_hxa2i"]
+[ext_resource type="Texture2D" uid="uid://dx1tgoksfck4k" path="res://assets/ui/PNG/Grey/Double/bar_square_large.png" id="3_6hnnl"]
+[ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="4_pa0cq"]
+[ext_resource type="FontFile" uid="uid://ch8x7nan04v0h" path="res://assets/fonts/static/Orbitron-Bold.ttf" id="5_jyo1n"]
+
+[node name="HowToPlay" type="Node2D" unique_id=1568252064]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1140508134]
+modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
+position = Vector2(588.5, 261)
+scale = Vector2(0.6208563, 0.47882134)
+texture = ExtResource("1_25bb8")
+
+[node name="Label" type="Label" parent="." unique_id=821449879]
+offset_left = -1.0
+offset_top = 15.0
+offset_right = 1152.0
+offset_bottom = 116.0
+theme_override_fonts/font = ExtResource("2_hxa2i")
+theme_override_font_sizes/font_size = 80
+text = "settings"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="start" type="TextureButton" parent="." unique_id=1065424168]
+offset_left = 384.0
+offset_top = 366.0
+offset_right = 782.0
+offset_bottom = 474.0
+texture_normal = ExtResource("3_6hnnl")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="start" unique_id=900414956]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 15.0
+offset_right = 384.0
+offset_bottom = 97.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_pa0cq")
+theme_override_font_sizes/font_size = 60
+text = "  Back"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="HSlider" type="HSlider" parent="." unique_id=1621006592]
+offset_left = 434.0
+offset_top = 178.0
+offset_right = 882.0
+offset_bottom = 229.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="HSlider2" type="HSlider" parent="." unique_id=879976933]
+offset_left = 433.0
+offset_top = 250.0
+offset_right = 881.0
+offset_bottom = 301.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="Label3" type="Label" parent="." unique_id=593761883]
+offset_left = 221.0
+offset_top = 183.0
+offset_right = 391.0
+offset_bottom = 223.0
+theme_override_fonts/font = ExtResource("5_jyo1n")
+theme_override_font_sizes/font_size = 30
+text = "music 🎵"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label4" type="Label" parent="." unique_id=672289550]
+offset_left = 872.0
+offset_top = 180.0
+offset_right = 1042.0
+offset_bottom = 220.0
+theme_override_fonts/font = ExtResource("5_jyo1n")
+theme_override_font_sizes/font_size = 30
+text = "100 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label5" type="Label" parent="." unique_id=113097323]
+offset_left = 219.0
+offset_top = 254.0
+offset_right = 389.0
+offset_bottom = 294.0
+theme_override_fonts/font = ExtResource("5_jyo1n")
+theme_override_font_sizes/font_size = 30
+text = "sound 🔊"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Label6" type="Label" parent="." unique_id=298422628]
+offset_left = 875.0
+offset_top = 254.0
+offset_right = 1045.0
+offset_bottom = 294.0
+theme_override_fonts/font = ExtResource("5_jyo1n")
+theme_override_font_sizes/font_size = 30
+text = "100 %"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true

@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://cayxg7linoop1"]
+[gd_scene format=3 uid="uid://b63ge6c0ap1yo"]
 
 [ext_resource type="Texture2D" uid="uid://da5aiem04smvm" path="res://assets/sprites/heart-Photoroom.png" id="1_0jeyp"]
-[ext_resource type="Texture2D" uid="uid://dw347wu5a4785" path="res://assets/sprites/alien head.png" id="2_cg4gw"]
+[ext_resource type="Texture2D" path="res://assets/sprites/alien_head_icon.png" id="2_cg4gw"]
 [ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="3_xh8q5"]
 [ext_resource type="Script" uid="uid://cxo27uuyoesvv" path="res://scripts/hud.gd" id="6_hud"]
 

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://cl3r3vfihej4p"]
+[gd_scene format=3 uid="uid://b7sws7ey56qyi"]
 
-[ext_resource type="Script" uid="uid://dp25mw236os73" path="res://scenes/ai_test.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/ai_test.gd" id="1"]
 
 [node name="AITest" type="Control" unique_id=1697266650]
 layout_mode = 3

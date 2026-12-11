@@ -1,21 +1,23 @@
 The game is a 2D space platformer.
 The player is an astronaut.
 Astronaut spacesuits come in four colors: white, blue, red and yellow.
-The player chooses the astronaut color in the main menu.
+The player chooses the astronaut color after pressing Single Player in the main menu, then picks a level and presses Start.
 The game controls are: A to move left, D to move right, W or Space to jump, and S to flip gravity.
 Press A to move left and D to move right.
 Press W or Space to jump.
 Press S to flip gravity, so the astronaut falls up and walks on the ceiling.
 Gravity can only be flipped while the astronaut is standing on the floor or the ceiling.
-Press S again to flip gravity back to normal.
+While upside down, pressing S turns gravity back to normal.
 Spikes are deadly and kill the astronaut.
 Green liquid is deadly everywhere: on the floor, on platforms and on the ceiling.
 Falling into a pit kills the astronaut.
-There are no enemies or bosses in the game; the dangers are spikes, green liquid and pits.
+There is no boss in the game.
+There are no enemies in the game.
+The only dangers are spikes, green liquid, pits and trap platforms.
 Some parts of the ceiling have spikes instead of a ceiling, so flipping gravity under them is dangerous.
 The astronaut has 3 hearts at the start of every level.
 The astronaut loses one heart each time it dies, and the level restarts.
-When all 3 hearts are lost, the game goes back to the main menu.
+When all 3 hearts are lost, the game over screen appears with Try again, Pick level and Main menu buttons.
 Hearts are refilled to 3 when a new level starts.
 Green alien heads are collectibles, not enemies.
 Touching a green alien head collects it and adds 1 to the alien counter at the top of the screen.
@@ -28,3 +30,18 @@ The game has 3 levels.
 To win the game, finish all 3 levels.
 Astro is the AI assistant for the game.
 The player can ask Astro for help using the AI button at the top of the screen.
+Press Esc or the pause button at the top right to pause the game; press Resume or Esc to continue.
+The music and sound volume can be changed in Settings from the main menu.
+At first only level 1 is unlocked.
+Level 2 is locked until level 1 is finished, and level 3 is locked until level 2 is finished.
+The game saves progress automatically: finished levels stay unlocked and can be played again.
+The bridge in level 3 is a trap: it disappears when the astronaut steps on it, so the astronaut falls.
+In level 3, jump over the orange and white bridge and the orange and white block in the green liquid, because they disappear when stepped on.
+Trap platforms come back when the level restarts.
+Saw blades do not kill the astronaut; they are only decoration.
+When the player finishes level 3, the game is won and the win screen appears.
+The win screen shows how many alien heads were collected and the time, with Pick level and Main menu buttons.
+The main menu has Single Player, Multiplayer, How to Play, Settings and Exit game buttons.
+In the Astro chat you can type a question and press Send or Enter, or press Speak, talk, and press Stop to ask with your voice.
+Astro answers in text and also reads the answer out loud.
+The game is paused while the Astro chat is open; press X or Esc to close it and continue playing.

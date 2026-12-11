@@ -6,8 +6,9 @@ for the AI in Games course.
 ## Project Features
 
 - Single-player mode
-- Two-player mode
-- AI-powered in-game assistant
+- Two-player mode (planned)
+- 3 levels that unlock one by one, with saved progress
+- AI-powered in-game assistant (text and voice)
 
 ## Project Structure
 
@@ -40,21 +41,19 @@ for the AI in Games course.
 4. Switch to your assigned branch.
 5. Start working on your assigned tasks.
 
-## Player Colour
+## Game Flow (for developers)
 
-All colours use one player scene (`scenes/Characters/player.tscn`), so movement and death are the same for everyone.
-Only the sprite changes.
+The game starts on the main menu (`scenes/UI/main_menu_part1.tscn`):
 
-To choose the colour (e.g. from the main menu colour picker), set it before loading a level:
+Main menu → Single Player → choose astronaut → choose level → play → win screen / game over.
 
-```gdscript
-GameState.player_color = "blue"   # "white", "blue", "red" or "yellow"
-get_tree().change_scene_to_file("res://scenes/Levels/level1.tscn")
-```
-
-- `GameState` is an autoload (`scripts/game_state.gd`); the choice stays across levels and restarts.
-- The list of valid colours is `GameState.PLAYER_COLORS`. Default: `"white"`.
-- Sprites per colour are in `resources/player_skins/`.
+- **Menu scripts** are in `scripts/ui/` (one per screen). Buttons are connected with `MenuUtil.hook()`, which also adds the hover light and sound.
+- **`GameState`** (autoload, `scripts/game_state.gd`) holds everything that must survive scene changes: screen paths (`GameState.go_to(...)`), the chosen colour, hearts, the level list, results for the game-over/win screens, volume and level progress.
+- **Player colour:** all colours use one scene (`scenes/Characters/player.tscn`); only the sprite changes. Set `GameState.player_color = "blue"` (`"white"`, `"blue"`, `"red"`, `"yellow"`). Sprites are in `resources/player_skins/`.
+- **Level progress:** only Level 1 is open at first; finishing a level unlocks the next one. Progress and volume are saved in `%APPDATA%\Godot\app_userdata\AI in Games - Group 2\settings.cfg`. Delete that file to reset.
+- **Adding a level:** add its path to `GameState.LEVELS` and set the previous level's `LevelEnd → next_level` to it. The last level's `next_level` is `res://scenes/UI/victory.tscn`.
+- **Music** (autoload `Music`, `scripts/music.gd`): menus play `gravity_turn_calm.mp3`, levels play `space_quest_intro.mp3`, with a crossfade between them. The music gets quieter while Astro talks or the microphone records.
+- **Pause** (button or Esc) and the **Astro chat** (AI button) open on top of the level and pause the game; both are created by `scripts/hud.gd`.
 
 ## AI Assistant Setup (required)
 
@@ -89,10 +88,55 @@ Put both files in the `models/` folder. The file names must match exactly:
 
 ### 3. Test it
 
-Run `scenes/ai_test.tscn` and ask Astro a question.
+Start a level, press the **AI button** (robot, top right) and ask Astro a question.
 
 - If the embedding model is missing, the output log shows "Embedding Model not found!".
 - If the chat model is missing, Astro does not answer (no error is printed).
+
+## Voice Setup (talk to Astro)
+
+Astro can listen (speech-to-text) and speak (text-to-speech). Windows only for now.
+
+### 1. Install Python 3.11
+
+The game runs `py -3.11` (see `scripts/SpeechToText.gd`), so it must be **3.11** exactly.
+Other Python versions can stay installed next to it.
+
+```
+winget install -e --id Python.Python.3.11 --scope user
+```
+
+Check: `py --list` must show `-V:3.11`.
+
+### 2. Install Faster Whisper
+
+```
+py -3.11 -m pip install faster-whisper==1.2.1
+```
+
+### 3. Download the Whisper model once
+
+`scripts/transcribe.py` only uses models already on your PC (`local_files_only=True`),
+so it will **not** download `base.en` by itself. Run this once (needs internet, ~150 MB):
+
+```
+py -3.11 -c "from faster_whisper import WhisperModel; WhisperModel('base.en', device='cpu', compute_type='int8')"
+```
+
+A symlink warning on Windows is normal and can be ignored.
+
+### 4. Microphone and voices
+
+- Windows Settings → Privacy & security → Microphone → turn on
+  **"Let desktop apps access your microphone"**.
+- Speaking uses the English voices built into Windows (e.g. Microsoft David / Zira). Nothing to install.
+
+### 5. Test it
+
+Open the Astro chat in a level, press **Speak**, ask a question, then press **Stop**.
+
+- If speech is not recognised ("Could not recognize speech"), check steps 1–3:
+  test with `py -3.11 scripts/transcribe.py some_recording.wav`.
 
 ## Development Rules
 

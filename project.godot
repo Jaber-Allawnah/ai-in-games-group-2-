@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="AI in Games - Group 2"
-run/main_scene="uid://ce47211lp53sp"
+run/main_scene="uid://bsd2atetwt5du"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -27,6 +27,7 @@ RAGService="*uid://caxwqe2kkx326"
 TextToSpeech="*uid://b6cm5sq6f1gac"
 SpeechToText="*uid://dum1bd7f8x0nr"
 GameState="*res://scripts/game_state.gd"
+Music="*res://scripts/music.gd"
 
 [display]
 

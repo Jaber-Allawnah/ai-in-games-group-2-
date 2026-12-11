@@ -1,23 +1,24 @@
 [gd_scene format=3 uid="uid://dft11hyh6xxxi"]
 
 [ext_resource type="Script" path="res://scripts/alien_head.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dt514qy0lj5sd" path="res://assets/sprites/alien head animation-Photoroom.png" id="2_sheet"]
+[ext_resource type="Texture2D" path="res://assets/sprites/alien_head_blink.png" id="2_sheet"]
+[ext_resource type="AudioStream" path="res://assets/audio/alien_pickup_gloop.wav" id="3_sound"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0"]
 atlas = ExtResource("2_sheet")
-region = Rect2(25, 335, 240, 300)
+region = Rect2(35, 44, 474, 634)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("2_sheet")
-region = Rect2(270, 335, 240, 300)
+region = Rect2(578, 44, 474, 634)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2"]
 atlas = ExtResource("2_sheet")
-region = Rect2(514, 335, 240, 300)
+region = Rect2(1121, 44, 474, 634)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3"]
 atlas = ExtResource("2_sheet")
-region = Rect2(760, 335, 240, 300)
+region = Rect2(1664, 44, 474, 634)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_blink"]
 animations = [{
@@ -46,7 +47,7 @@ radius = 23.0
 script = ExtResource("1_script")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2135459861]
-scale = Vector2(0.21, 0.21)
+scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_blink")
 animation = &"blink"
 autoplay = "blink"
@@ -54,3 +55,7 @@ autoplay = "blink"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=317345083]
 position = Vector2(0, 7)
 shape = SubResource("CircleShape2D_head")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1700000001]
+stream = ExtResource("3_sound")
+volume_db = -6.0

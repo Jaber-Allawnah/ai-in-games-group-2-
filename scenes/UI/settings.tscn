@@ -5,8 +5,10 @@
 [ext_resource type="Texture2D" uid="uid://dx1tgoksfck4k" path="res://assets/ui/PNG/Grey/Double/bar_square_large.png" id="3_6hnnl"]
 [ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="4_pa0cq"]
 [ext_resource type="FontFile" uid="uid://ch8x7nan04v0h" path="res://assets/fonts/static/Orbitron-Bold.ttf" id="5_jyo1n"]
+[ext_resource type="Script" path="res://scripts/ui/settings_menu.gd" id="menu_script"]
 
 [node name="HowToPlay" type="Node2D" unique_id=1568252064]
+script = ExtResource("menu_script")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1140508134]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)

@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://f18j5oxepnul" path="res://assets/ui/PNG/Blue/Double/button_square_header_notch_rectangle_screws.png" id="6_iw4x2"]
 [ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="7_c1o0h"]
 [ext_resource type="FontFile" uid="uid://7ohoudugpb1v" path="res://assets/fonts/static/Orbitron-ExtraBold.ttf" id="8_oakr8"]
+[ext_resource type="Script" path="res://scripts/ui/game_over.gd" id="menu_script"]
 
 [node name="GameOver" type="Node2D" unique_id=480746290]
+script = ExtResource("menu_script")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=15733388]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)

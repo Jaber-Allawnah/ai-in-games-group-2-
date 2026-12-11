@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bw36oprqmdv51" path="res://assets/ui/PNG/Grey/Double/button_square_header_notch_rectangle_screws.png" id="4_ko880"]
 [ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="5_orqqo"]
 [ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="6_8j4ly"]
+[ext_resource type="Script" path="res://scripts/ui/pause_menu.gd" id="menu_script"]
 
 [node name="PauseGame" type="Node2D" unique_id=1792320793]
+script = ExtResource("menu_script")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1630758804]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
@@ -55,6 +57,10 @@ size_flags_vertical = 0
 texture_normal = ExtResource("4_ko880")
 stretch_mode = 0
 
+[node name="PlayTriangle" type="Polygon2D" parent="VBoxContainer/Single Player" unique_id=1800000001]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(190, 28, 190, 50, 209, 39)
+
 [node name="Label" type="Label" parent="VBoxContainer/Single Player" unique_id=758017320]
 layout_mode = 0
 offset_left = 197.0
@@ -64,7 +70,7 @@ offset_bottom = 75.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("5_orqqo")
 theme_override_font_sizes/font_size = 30
-text = "▶️ resume"
+text = "resume"
 horizontal_alignment = 1
 vertical_alignment = 1
 

@@ -6,8 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://bw36oprqmdv51" path="res://assets/ui/PNG/Grey/Double/button_square_header_notch_rectangle_screws.png" id="4_rtjgb"]
 [ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="5_5b25c"]
 [ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="6_tgxkv"]
+[ext_resource type="Script" path="res://scripts/ui/quit_confirm.gd" id="menu_script"]
 
 [node name="PauseGame" type="Node2D" unique_id=1792320793]
+script = ExtResource("menu_script")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1630758804]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)

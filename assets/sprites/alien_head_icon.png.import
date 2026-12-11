@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dt514qy0lj5sd"
-path="res://.godot/imported/alien head animation-Photoroom.png-11d2de12cd755013f11e634e644b9988.ctex"
+uid="uid://dx1spgnr3e3nt"
+path="res://.godot/imported/alien_head_icon.png-4edbc62b486a3121f4ec5115b5a42f96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/alien head animation-Photoroom.png"
-dest_files=["res://.godot/imported/alien head animation-Photoroom.png-11d2de12cd755013f11e634e644b9988.ctex"]
+source_file="res://assets/sprites/alien_head_icon.png"
+dest_files=["res://.godot/imported/alien_head_icon.png-4edbc62b486a3121f4ec5115b5a42f96.ctex"]
 
 [params]
 

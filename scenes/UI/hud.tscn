@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cxo27uuyoesvv" path="res://scripts/hud.gd" id="1_rdela"]
 [ext_resource type="Texture2D" uid="uid://da5aiem04smvm" path="res://assets/sprites/heart-Photoroom.png" id="2_8y85n"]
-[ext_resource type="Texture2D" uid="uid://dw347wu5a4785" path="res://assets/sprites/alien head.png" id="3_s4yks"]
+[ext_resource type="Texture2D" path="res://assets/sprites/alien_head_icon.png" id="3_s4yks"]
 [ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="4_q0nbs"]
 [ext_resource type="Texture2D" uid="uid://dk1nc0a8akuwy" path="res://assets/sprites/robot-Photoroom.png" id="5_7u72i"]
 [ext_resource type="Texture2D" uid="uid://dv13g1d0tvg54" path="res://assets/sprites/pause.png" id="6_lsxtr"]

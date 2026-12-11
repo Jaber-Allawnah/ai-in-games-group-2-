@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_bg"]
+[ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="2_black"]
+[ext_resource type="FontFile" uid="uid://d2q624m3c0mim" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="3_var"]
+[ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="4_kenney"]
+[ext_resource type="Texture2D" uid="uid://f18j5oxepnul" path="res://assets/ui/PNG/Blue/Double/button_square_header_notch_rectangle_screws.png" id="5_btn_blue"]
+[ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="6_btn_yellow"]
+[ext_resource type="FontFile" uid="uid://7ohoudugpb1v" path="res://assets/fonts/static/Orbitron-ExtraBold.ttf" id="7_extrabold"]
+[ext_resource type="Texture2D" path="res://assets/sprites/alien_head_icon.png" id="8_alien"]
+[ext_resource type="Script" path="res://scripts/ui/victory.gd" id="menu_script"]
+
+[node name="Victory" type="Node2D"]
+script = ExtResource("menu_script")
+
+[node name="Background" type="Sprite2D" parent="."]
+modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
+position = Vector2(566, 324.00003)
+scale = Vector2(0.4212707, 0.5948435)
+texture = ExtResource("1_bg")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 256.0
+offset_top = 42.0
+offset_right = 872.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(0.36, 0.9, 0.55, 1)
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 73
+text = "You win!"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 259.0
+offset_top = 156.0
+offset_right = 873.0
+offset_bottom = 196.0
+theme_override_fonts/font = ExtResource("3_var")
+theme_override_font_sizes/font_size = 30
+text = "mission complete"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="AliensTitle" type="Label" parent="."]
+offset_left = 360.0
+offset_top = 243.0
+offset_right = 576.0
+offset_bottom = 283.0
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 30
+text = "Aliens"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="TimeTitle" type="Label" parent="."]
+offset_left = 576.0
+offset_top = 243.0
+offset_right = 792.0
+offset_bottom = 283.0
+theme_override_fonts/font = ExtResource("2_black")
+theme_override_font_sizes/font_size = 30
+text = "Time"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="AlienIcon" type="TextureRect" parent="."]
+offset_left = 400.0
+offset_top = 289.0
+offset_right = 446.0
+offset_bottom = 335.0
+texture = ExtResource("8_alien")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="aliens" type="Label" parent="."]
+offset_left = 446.0
+offset_top = 290.0
+offset_right = 546.0
+offset_bottom = 335.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_extrabold")
+theme_override_font_sizes/font_size = 35
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="time" type="Label" parent="."]
+offset_left = 621.0
+offset_top = 290.0
+offset_right = 746.0
+offset_bottom = 335.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("7_extrabold")
+theme_override_font_sizes/font_size = 35
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 367.0
+offset_top = 400.0
+offset_right = 784.0
+offset_bottom = 600.0
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="PickLevel" type="TextureButton" parent="VBoxContainer"]
+custom_minimum_size = Vector2(400, 90)
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+size_flags_vertical = 0
+texture_normal = ExtResource("5_btn_blue")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/PickLevel"]
+layout_mode = 0
+offset_left = 195.0
+offset_top = 3.0
+offset_right = 399.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_kenney")
+theme_override_font_sizes/font_size = 25
+text = "pick level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenu" type="TextureButton" parent="VBoxContainer"]
+custom_minimum_size = Vector2(400, 95)
+custom_maximum_size = Vector2(400, 80)
+layout_mode = 2
+texture_normal = ExtResource("6_btn_yellow")
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/MainMenu"]
+layout_mode = 0
+offset_left = 188.0
+offset_top = 6.0
+offset_right = 397.0
+offset_bottom = 77.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_kenney")
+theme_override_font_sizes/font_size = 25
+text = "Main menu"
+horizontal_alignment = 1
+vertical_alignment = 1

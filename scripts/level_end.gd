@@ -1,5 +1,6 @@
 extends Area2D
-## Place at the end of a level. When the player enters, the next level loads.
+## Place at the end of a level. When the player enters, the next level loads
+## (for the last level, next_level is the win screen).
 
 ## The level to load next. Pick it in the Inspector.
 @export_file("*.tscn") var next_level: String
@@ -18,5 +19,6 @@ func _on_body_entered(body: Node2D) -> void:
 		push_warning("LevelEnd: next_level is not set in the Inspector.")
 		return
 
-	# Starts the next level with full hearts.
-	GameState.start_level(next_level)
+	# Saves the results, then starts the next level with full hearts
+	# (or shows the win screen after the last level).
+	GameState.finish_level(next_level)

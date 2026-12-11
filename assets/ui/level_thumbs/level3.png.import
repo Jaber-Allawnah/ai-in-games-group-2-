@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw347wu5a4785"
-path="res://.godot/imported/alien head.png-466fcfe5e0de963e24e8976aa7e58719.ctex"
+uid="uid://cupl4fe8u6adh"
+path="res://.godot/imported/level3.png-9373d504e6accdd8f3e6f1c74e6fa0ae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/alien head.png"
-dest_files=["res://.godot/imported/alien head.png-466fcfe5e0de963e24e8976aa7e58719.ctex"]
+source_file="res://assets/ui/level_thumbs/level3.png"
+dest_files=["res://.godot/imported/level3.png-9373d504e6accdd8f3e6f1c74e6fa0ae.ctex"]
 
 [params]
 

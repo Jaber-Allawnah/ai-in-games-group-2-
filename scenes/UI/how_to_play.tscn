@@ -7,8 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://3710rqov4amm" path="res://assets/ui/PNG/Red/Double/button_square_header_small_square.png" id="5_53frg"]
 [ext_resource type="Texture2D" uid="uid://c676cd26oyypi" path="res://assets/ui/PNG/Yellow/Double/button_square_header_small_square.png" id="7_ct1ns"]
 [ext_resource type="Texture2D" uid="uid://cwfvoibv50p5a" path="res://assets/ui/PNG/Blue/Double/button_square_header_small_square.png" id="8_xift5"]
+[ext_resource type="Script" path="res://scripts/ui/back_to_menu.gd" id="menu_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/how_to_play/collect.png" id="htp_pic_1"]
+[ext_resource type="Texture2D" path="res://assets/ui/how_to_play/danger.png" id="htp_pic_2"]
+[ext_resource type="Texture2D" path="res://assets/ui/how_to_play/flip.png" id="htp_pic_3"]
 
-[node name="HowToPlay" type="Node2D" unique_id=1568252064]
+[node name="HowToPlay" type="Node2D" unique_id=1568252064 node_paths=PackedStringArray("back_button")]
+script = ExtResource("menu_script")
+back_button = NodePath("start")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1140508134]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
@@ -86,6 +92,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
+
+[node name="Picture" type="TextureRect" parent="HBoxContainer/Level 1"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 84.0
+offset_right = 282.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("htp_pic_1")
+expand_mode = 1
+stretch_mode = 6
 [node name="Level 2" type="TextureButton" parent="HBoxContainer" unique_id=1196541116]
 custom_minimum_size = Vector2(300, 300)
 custom_maximum_size = Vector2(300, 300)
@@ -109,6 +126,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
 
+
+[node name="Picture" type="TextureRect" parent="HBoxContainer/Level 2"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 84.0
+offset_right = 282.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("htp_pic_2")
+expand_mode = 1
+stretch_mode = 6
 [node name="Level 3" type="TextureButton" parent="HBoxContainer" unique_id=14552844]
 custom_minimum_size = Vector2(300, 300)
 custom_maximum_size = Vector2(300, 300)
@@ -129,3 +157,15 @@ text = "use gravity flip"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
+
+
+[node name="Picture" type="TextureRect" parent="HBoxContainer/Level 3"]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 84.0
+offset_right = 282.0
+offset_bottom = 238.0
+mouse_filter = 2
+texture = ExtResource("htp_pic_3")
+expand_mode = 1
+stretch_mode = 6

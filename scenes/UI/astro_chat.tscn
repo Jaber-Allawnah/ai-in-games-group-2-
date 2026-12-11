@@ -1,0 +1,233 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/astro_chat.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dk1nc0a8akuwy" path="res://assets/sprites/robot-Photoroom.png" id="2_robot"]
+[ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="3_title"]
+[ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="4_text"]
+[ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="5_bg"]
+[ext_resource type="FontFile" uid="uid://bojar6gmy74ww" path="res://assets/fonts/Kenney Future Narrow.ttf" id="6_kenney"]
+[ext_resource type="Texture2D" uid="uid://bw36oprqmdv51" path="res://assets/ui/PNG/Grey/Double/button_square_header_notch_rectangle_screws.png" id="7_btn_grey"]
+[ext_resource type="Texture2D" uid="uid://f18j5oxepnul" path="res://assets/ui/PNG/Blue/Double/button_square_header_notch_rectangle_screws.png" id="8_btn_blue"]
+[ext_resource type="Texture2D" uid="uid://ctuk8ecnmvp8v" path="res://assets/ui/PNG/Red/Double/button_square_header_small_square_screws.png" id="9_btn_red"]
+[ext_resource type="Texture2D" uid="uid://dx1tgoksfck4k" path="res://assets/ui/PNG/Grey/Double/bar_square_large.png" id="10_box"]
+[ext_resource type="FontFile" uid="uid://dk6crrbbtkyeq" path="res://assets/fonts/static/Orbitron-Regular.ttf" id="11_regular"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_box"]
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+texture = ExtResource("10_box")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[node name="AstroChat" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Panel" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -390.0
+offset_top = -280.0
+offset_right = 390.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="Panel"]
+modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Robot" type="TextureRect" parent="Panel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+texture = ExtResource("2_robot")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Titles" type="VBoxContainer" parent="Panel/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="Title" type="Label" parent="Panel/Margin/VBox/Header/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 50
+text = "Astro"
+uppercase = true
+
+[node name="Subtitle" type="Label" parent="Panel/Margin/VBox/Header/Titles"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("11_regular")
+theme_override_font_sizes/font_size = 20
+text = "your AI assistant"
+uppercase = true
+
+[node name="CloseButton" type="TextureButton" parent="Panel/Margin/VBox/Header"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("9_btn_red")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox/Header/CloseButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_title")
+theme_override_font_sizes/font_size = 28
+text = "X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnswerBox" type="PanelContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_box")
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Margin/VBox/AnswerBox"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="Answer" type="Label" parent="Panel/Margin/VBox/AnswerBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.13, 0.15, 0.22, 1)
+theme_override_fonts/font = ExtResource("4_text")
+theme_override_font_sizes/font_size = 21
+text = "Astro is waking up..."
+autowrap_mode = 3
+
+[node name="InputRow" type="HBoxContainer" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Question" type="LineEdit" parent="Panel/Margin/VBox/InputRow"]
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.13, 0.15, 0.22, 1)
+theme_override_colors/font_placeholder_color = Color(0.45, 0.48, 0.56, 1)
+theme_override_colors/caret_color = Color(0.13, 0.15, 0.22, 1)
+theme_override_fonts/font = ExtResource("4_text")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBox_box")
+theme_override_styles/focus = SubResource("StyleBox_box")
+placeholder_text = "Ask Astro a question..."
+max_length = 200
+
+[node name="SendButton" type="TextureButton" parent="Panel/Margin/VBox/InputRow"]
+custom_minimum_size = Vector2(170, 66)
+layout_mode = 2
+texture_normal = ExtResource("7_btn_grey")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox/InputRow/SendButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_kenney")
+theme_override_font_sizes/font_size = 26
+text = "Send"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="MicButton" type="TextureButton" parent="Panel/Margin/VBox/InputRow"]
+custom_minimum_size = Vector2(170, 66)
+layout_mode = 2
+texture_normal = ExtResource("8_btn_blue")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="Panel/Margin/VBox/InputRow/MicButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_kenney")
+theme_override_font_sizes/font_size = 26
+text = "Speak"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="Hint" type="Label" parent="Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.85)
+theme_override_fonts/font = ExtResource("11_regular")
+theme_override_font_sizes/font_size = 14
+text = "Enter = send   ·   Speak, then Stop = ask with your voice   ·   Esc = close"
+horizontal_alignment = 1
+uppercase = true

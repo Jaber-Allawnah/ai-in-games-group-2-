@@ -10,13 +10,9 @@ const UNKNOWN_RESPONSE = "I don't have that information yet."
 const UNRELATED_RESPONSE = "I can only help you with your space mission!"
 
 # Questions listed here are answered with UNKNOWN_RESPONSE without asking the model.
-# Winning, levels and controls are now in knowledge/game_info.txt, so they were removed.
+# Saving is now in knowledge/game_info.txt (progress is saved), so it was removed.
 # Add a topic here only if the game really has no information about it yet.
-const UNKNOWN_TOPICS = [
-	"save my progress",
-	"save the game",
-	"save progress",
-]
+const UNKNOWN_TOPICS = []
 
 const SYSTEM_PROMPT = """
 You are Astro, an AI assistant in a 2D space platformer.
@@ -43,8 +39,16 @@ Game information: Astronaut spacesuits come in four colors: white, blue, red and
 Question: What color is the astronaut?
 Answer: The astronaut can be white, blue, red or yellow.
 
+Game information: There is no boss in the game. There are no enemies in the game.
+Question: Is there a boss?
+Answer: No, there is no boss in the game.
+
+Game information: Saw blades do not kill the astronaut; they are only decoration.
+Question: Can saw blades hurt me?
+Answer: No, saw blades are only decoration and do not hurt you.
+
 Game information: The game has 3 levels.
-Question: Can I save my progress?
+Question: Can I buy new spacesuits?
 Answer: I don't have that information yet.
 """
 

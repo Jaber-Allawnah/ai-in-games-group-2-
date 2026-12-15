@@ -28,11 +28,12 @@ TextToSpeech="*uid://b6cm5sq6f1gac"
 SpeechToText="*uid://dum1bd7f8x0nr"
 GameState="*res://scripts/game_state.gd"
 Music="*res://scripts/music.gd"
+NetworkManager="*uid://vys3upkxpc5a"
 
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep"
 
 [input]
 

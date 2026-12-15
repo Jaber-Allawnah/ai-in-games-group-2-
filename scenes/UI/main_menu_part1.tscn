@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bfornk23iwvwj" path="res://assets/ui/PNG/Green/Double/button_square_header_notch_rectangle_screws.png" id="7_qy2q5"]
 [ext_resource type="Texture2D" uid="uid://chrcgggc1npb2" path="res://assets/ui/PNG/Red/Double/button_square_header_notch_rectangle_screws.png" id="8_hk02a"]
 [ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="9_vhfpq"]
-[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="menu_script"]
+[ext_resource type="Script" uid="uid://dib34041kxoet" path="res://scripts/ui/main_menu.gd" id="menu_script"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ft7k"]
 texture = ExtResource("3_s3pwp")
@@ -279,10 +279,10 @@ tile_set = SubResource("TileSet_ueswr")
 [node name="VBoxContainer" type="VBoxContainer" parent="TextureRect" unique_id=1950909821]
 layout_mode = 0
 offset_left = 281.0
-offset_top = 133.0
+offset_top = 120.0
 offset_right = 997.0
-offset_bottom = 649.0
-theme_override_constants/separation = 5
+offset_bottom = 630.0
+theme_override_constants/separation = 2
 alignment = 1
 
 [node name="Single Player" type="TextureButton" parent="TextureRect/VBoxContainer" unique_id=1411131530]

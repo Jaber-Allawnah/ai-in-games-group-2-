@@ -13,10 +13,16 @@ func _ready() -> void:
 	$time.text = "%02d:%02d" % [minutes, GameState.last_time % 60]
 
 	MenuUtil.hook($"VBoxContainer/Single Player", _on_try_again)
-	MenuUtil.hook($VBoxContainer/Multiplayer, GameState.go_to.bind(GameState.SINGLE_PLAYER_LEVEL))
+	# After a multiplayer game the connection is closed, so both buttons go back to the
+	# multiplayer screen to host or join again.
+	var pick_screen := GameState.MULTIPLAYER if GameState.was_multiplayer else GameState.SINGLE_PLAYER_LEVEL
+	MenuUtil.hook($VBoxContainer/Multiplayer, GameState.go_to.bind(pick_screen))
 	MenuUtil.hook($"VBoxContainer/Exit Game", GameState.go_to.bind(GameState.MAIN_MENU))
 
 
 ## Same level again, with full hearts.
 func _on_try_again() -> void:
-	GameState.start_level(GameState.last_level)
+	if GameState.was_multiplayer:
+		GameState.go_to(GameState.MULTIPLAYER)
+	else:
+		GameState.start_level(GameState.last_level)

@@ -11,6 +11,7 @@
 [ext_resource type="SpriteFrames" uid="uid://dpwebno1f8ac0" path="res://resources/player_skins/yellow_frames.tres" id="skin_yellow"]
 [ext_resource type="Texture2D" uid="uid://yelyxxsipoq3" path="res://assets/tilesets/platformerPack_industrial_tilesheet.png" id="10_wsvep"]
 [ext_resource type="Script" path="res://scripts/ui/color_select.gd" id="menu_script"]
+[ext_resource type="PackedScene" path="res://scenes/UI/back_button.tscn" id="back_button"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sjik2"]
 texture = ExtResource("10_wsvep")
@@ -370,3 +371,5 @@ tile_set = SubResource("TileSet_700po")
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=469658788]
 tile_map_data = PackedByteArray("AABAAAQAAAANAAcAAAAFAAgAAAAKAAAAAAAGAAgAAAAKAAAAAAAHAAgAAAAKAAAAAAAIAAgAAAAKAAAAAAAJAAgAAAAKAAAAAAAKAAgAAAAKAAAAAAALAAgAAAAKAAAAAGAFAAkAAAALAAEAAAAGAAkAAAALAAEAAAAHAAkAAAALAAEAAAAIAAkAAAALAAEAAAAJAAkAAAALAAEAAAAKAAkAAAALAAEAAAALAAkAAAALAAEAAAADAAcAAAALAAMAAAAAAAcAAAAAAAQAAAABAAcAAAAAAAMAAAAAAAYAAAABAAUAAAANAAcAAAAHAAcAAAAMAAcAAAAIAAcAABA=")
 tile_set = SubResource("TileSet_285k8")
+
+[node name="BackButton" parent="." instance=ExtResource("back_button")]

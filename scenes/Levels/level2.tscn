@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://con8y2lroatyi"]
 
+[ext_resource type="Script" uid="uid://b58tbi1vg1oea" path="res://scripts/multiplayer_level.gd" id="mp_level"]
 [ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_hvt6x"]
 [ext_resource type="Texture2D" uid="uid://yelyxxsipoq3" path="res://assets/tilesets/platformerPack_industrial_tilesheet.png" id="2_xves1"]
 [ext_resource type="PackedScene" uid="uid://ciyv4y1eo1qag" path="res://scenes/UI/hud.tscn" id="3_hud"]
@@ -347,6 +348,7 @@ size = Vector2(82, 30)
 size = Vector2(140, 140)
 
 [node name="Level2" type="Node2D" unique_id=1411789286]
+script = ExtResource("mp_level")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=641312720]
 

@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/ui/level_thumbs/level2.png" id="thumb_2"]
 [ext_resource type="Texture2D" path="res://assets/ui/level_thumbs/level3.png" id="thumb_3"]
 [ext_resource type="Texture2D" path="res://assets/ui/lock.png" id="lock_icon"]
+[ext_resource type="PackedScene" path="res://scenes/UI/back_button.tscn" id="back_button"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_o2onf"]
 texture = ExtResource("9_1k52q")
@@ -491,3 +492,5 @@ tile_set = SubResource("TileSet_apy6e")
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=772052402]
 tile_map_data = PackedByteArray("AABAAAQAAAANAAcAAAAFAAgAAAAKAAAAAAAGAAgAAAAKAAAAAAAHAAgAAAAKAAAAAAAIAAgAAAAKAAAAAAAJAAgAAAAKAAAAAAAKAAgAAAAKAAAAAAALAAgAAAAKAAAAAGAFAAkAAAALAAEAAAAGAAkAAAALAAEAAAAHAAkAAAALAAEAAAAIAAkAAAALAAEAAAAJAAkAAAALAAEAAAAKAAkAAAALAAEAAAALAAkAAAALAAEAAAADAAcAAAALAAMAAAAAAAcAAAAAAAQAAAABAAcAAAAAAAMAAAAAAAYAAAABAAUAAAANAAcAAAAHAAcAAAAMAAcAAAAIAAcAABA=")
 tile_set = SubResource("TileSet_dkw3a")
+
+[node name="BackButton" parent="." instance=ExtResource("back_button")]

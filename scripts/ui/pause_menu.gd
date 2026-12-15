@@ -15,6 +15,7 @@ func _ready() -> void:
 ## Unfreezes the game and removes the pause menu (and its layer).
 func resume() -> void:
 	get_tree().paused = false
+	GameState.menu_open = false
 	get_parent().queue_free()
 
 

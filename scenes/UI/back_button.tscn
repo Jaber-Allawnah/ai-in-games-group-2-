@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/back_button.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cc65dm6ea1odq" path="res://assets/ui/PNG/Grey/Double/button_square_header_small_square_screws.png" id="2_btn"]
+
+[node name="BackButton" type="TextureButton"]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 88.0
+offset_bottom = 84.0
+tooltip_text = "Back"
+texture_normal = ExtResource("2_btn")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("1_script")
+
+[node name="Arrow" type="Polygon2D" parent="."]
+color = Color(0.13, 0.13, 0.16, 1)
+polygon = PackedVector2Array(17, 39, 33, 26, 33, 33, 47, 33, 47, 45, 33, 45, 33, 52)

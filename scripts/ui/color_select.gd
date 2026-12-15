@@ -1,5 +1,6 @@
 extends Node2D
-## Single player, step 1: choose the astronaut, then press Next.
+## Step 1 (single player and multiplayer): choose the astronaut, then press Next.
+## Next opens the level screen (single player) or the room screen (multiplayer).
 ## Each button shows the astronaut in that colour (an AnimatedSprite2D child named
 ## "Astronaut"). The buttons are named exactly like the colours (white, red, blue,
 ## yellow), so the button's name is the colour we save in GameState.
@@ -17,7 +18,10 @@ func _ready() -> void:
 		var astronaut: AnimatedSprite2D = button.get_node("Astronaut")
 		button.mouse_entered.connect(func(): astronaut.self_modulate = Color(1.2, 1.2, 1.2))
 		button.mouse_exited.connect(func(): astronaut.self_modulate = Color.WHITE)
-	MenuUtil.hook($next, GameState.go_to.bind(GameState.SINGLE_PLAYER_LEVEL))
+	var next_screen := GameState.MULTIPLAYER if GameState.mp_setup else GameState.SINGLE_PLAYER_LEVEL
+	MenuUtil.hook($next, GameState.go_to.bind(next_screen))
+	if GameState.mp_setup:
+		$Label.text = "Multiplayer"
 	_show_choice()
 
 
@@ -40,7 +44,11 @@ func _show_choice() -> void:
 			astronaut.frame = 0
 
 
-## Esc goes back to the main menu.
+## The Back button (top left) and Esc go back to the main menu.
+func go_back() -> void:
+	GameState.go_to(GameState.MAIN_MENU)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		GameState.go_to(GameState.MAIN_MENU)
+		go_back()

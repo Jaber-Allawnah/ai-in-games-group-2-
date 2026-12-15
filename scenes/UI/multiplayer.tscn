@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://jmipbs17dph5"]
 
 [ext_resource type="Texture2D" uid="uid://btn0s3qq66j10" path="res://assets/ui/background.png" id="1_7rvkf"]
+[ext_resource type="Script" uid="uid://864ketcslhal" path="res://scripts/ui/multiplayer_menu.gd" id="1_8hsve"]
 [ext_resource type="Texture2D" uid="uid://yelyxxsipoq3" path="res://assets/tilesets/platformerPack_industrial_tilesheet.png" id="2_e5xgn"]
 [ext_resource type="FontFile" uid="uid://dh4kj2jceknl" path="res://assets/fonts/static/Orbitron-Black.ttf" id="3_gkhjy"]
 [ext_resource type="FontFile" uid="uid://d2q624m3c0mim" path="res://assets/fonts/Orbitron-VariableFont_wght.ttf" id="4_2pdfk"]
@@ -10,7 +11,6 @@
 [ext_resource type="Texture2D" uid="uid://f18j5oxepnul" path="res://assets/ui/PNG/Blue/Double/button_square_header_notch_rectangle_screws.png" id="8_1p6n4"]
 [ext_resource type="Texture2D" uid="uid://chrcgggc1npb2" path="res://assets/ui/PNG/Red/Double/button_square_header_notch_rectangle_screws.png" id="9_376on"]
 [ext_resource type="Texture2D" uid="uid://c0xb8xl145snw" path="res://assets/ui/PNG/Yellow/Double/button_square_header_notch_rectangle_screws.png" id="10_ejcw3"]
-[ext_resource type="Script" path="res://scripts/ui/back_to_menu.gd" id="menu_script"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qla0n"]
 texture = ExtResource("2_e5xgn")
@@ -248,9 +248,8 @@ texture_region_size = Vector2i(70, 70)
 tile_size = Vector2i(70, 70)
 sources/0 = SubResource("TileSetAtlasSource_cdwvl")
 
-[node name="Multiplayer" type="Node2D" unique_id=123756527 node_paths=PackedStringArray("back_button")]
-script = ExtResource("menu_script")
-back_button = NodePath("VBoxContainer/Exit Game")
+[node name="Multiplayer" type="Node2D" unique_id=123756527]
+script = ExtResource("1_8hsve")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=660477922]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
@@ -297,7 +296,7 @@ offset_right = 486.0
 offset_bottom = 319.0
 theme_override_fonts/font = ExtResource("5_vb8hf")
 theme_override_font_sizes/font_size = 30
-text = "Global server ip"
+text = "Room code"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
@@ -309,7 +308,7 @@ offset_right = 493.0
 offset_bottom = 430.0
 theme_override_fonts/font = ExtResource("6_7pku3")
 theme_override_font_sizes/font_size = 60
-text = "192.0.2.10"
+text = "-----"
 horizontal_alignment = 1
 vertical_alignment = 1
 uppercase = true
@@ -321,7 +320,7 @@ offset_left = 58.0
 offset_top = 482.0
 offset_right = 558.0
 offset_bottom = 542.0
-placeholder_text = "Paste IP Address Here"
+placeholder_text = "Enter room code"
 alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1035619900]
@@ -389,7 +388,7 @@ offset_bottom = 73.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("6_7pku3")
 theme_override_font_sizes/font_size = 35
-text = "copy ip"
+text = "copy code"
 horizontal_alignment = 1
 vertical_alignment = 1
 

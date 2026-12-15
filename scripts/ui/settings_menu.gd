@@ -1,6 +1,7 @@
 extends Node2D
-## Settings: music and sound volume (0 % to 100 %). Values are saved, so they
-## stay the same next time the game starts.
+## Settings: music and sound volume (0 % to 100 %). Values are saved as soon as a
+## slider moves, so they stay the same next time the game starts (and other open
+## game windows pick them up, see GameState._check_settings_file).
 
 const MenuUtil = preload("res://scripts/ui/menu_util.gd")
 
@@ -22,11 +23,13 @@ func _ready() -> void:
 
 func _on_music_changed(value: float) -> void:
 	GameState.set_volume(GameState.MUSIC_BUS, value)
+	GameState.save_settings()
 	_update_labels()
 
 
 func _on_sound_changed(value: float) -> void:
 	GameState.set_volume(GameState.SFX_BUS, value)
+	GameState.save_settings()
 	_update_labels()
 
 

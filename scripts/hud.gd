@@ -7,8 +7,8 @@ extends CanvasLayer
 @onready var hearts: Array[Node] = $"MarginContainer/TopBar/Lives Container".get_children()
 @onready var time_label: Label = $MarginContainer/TopBar/Timer
 @onready var second_timer: Timer = $SecondTimer  # fires "timeout" every 1 second
-@onready var pause_button: TextureButton = $"MarginContainer/TopBar/buttons container/PauseButton"
 @onready var ai_button: TextureButton = $"MarginContainer/TopBar/buttons container/AiHelperButton"
+@onready var pause_button: TextureButton = $"MarginContainer/TopBar/buttons container/PauseButton"
 
 const PAUSE_MENU := preload("res://scenes/UI/pause_game.tscn")
 const ASTRO_CHAT := preload("res://scenes/UI/astro_chat.tscn")
@@ -24,8 +24,8 @@ func _ready() -> void:
 	_update_hearts()
 	_update_time_label()
 	second_timer.timeout.connect(_on_second_timer_timeout)
-	pause_button.pressed.connect(open_pause_menu)
 	ai_button.pressed.connect(open_astro_chat)
+	pause_button.pressed.connect(open_pause_menu)
 
 
 ## Called by alien_head.gd (through the "hud" group) when the player collects a head.

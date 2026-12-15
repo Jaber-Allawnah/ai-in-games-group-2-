@@ -13,6 +13,12 @@
 [node name="GameOver" type="Node2D" unique_id=480746290]
 script = ExtResource("menu_script")
 
+[node name="FullBackground" type="Sprite2D" parent="."]
+modulate = Color(0.27, 0.36, 0.41, 1)
+position = Vector2(576, 324)
+scale = Vector2(0.7962707, 0.5948435)
+texture = ExtResource("1_vop4n")
+
 [node name="Background" type="Sprite2D" parent="." unique_id=15733388]
 modulate = Color(0.41452923, 0.5619597, 0.635018, 1)
 position = Vector2(566, 324.00003)

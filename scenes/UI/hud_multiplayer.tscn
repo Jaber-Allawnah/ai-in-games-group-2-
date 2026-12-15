@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/alien_head_icon.png" id="2_cg4gw"]
 [ext_resource type="FontFile" uid="uid://jkkt3i2guoad" path="res://assets/fonts/static/Orbitron-SemiBold.ttf" id="3_xh8q5"]
 [ext_resource type="Script" uid="uid://cxo27uuyoesvv" path="res://scripts/hud.gd" id="6_hud"]
+[ext_resource type="Texture2D" uid="uid://dk1nc0a8akuwy" path="res://assets/sprites/robot-Photoroom.png" id="7_robot"]
+[ext_resource type="Texture2D" uid="uid://dv13g1d0tvg54" path="res://assets/sprites/pause.png" id="8_pause"]
 
 [node name="Hud" type="CanvasLayer" unique_id=1870752408 groups=["hud"]]
 script = ExtResource("6_hud")
@@ -22,7 +24,7 @@ theme_override_constants/margin_bottom = 0
 [node name="TopBar" type="HBoxContainer" parent="MarginContainer" unique_id=648051679]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 37
+theme_override_constants/separation = 26
 alignment = 1
 
 [node name="Alien Container" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=136102781]
@@ -137,6 +139,26 @@ theme_override_constants/outline_size = 10
 theme_override_fonts/font = ExtResource("3_xh8q5")
 theme_override_font_sizes/font_size = 40
 text = "P2 : 0"
+
+[node name="menu buttons" type="HBoxContainer" parent="MarginContainer/TopBar" unique_id=1700000001]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AiHelperButton" type="TextureButton" parent="MarginContainer/TopBar/menu buttons" unique_id=1700000002]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("7_robot")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="PauseButton" type="TextureButton" parent="MarginContainer/TopBar/menu buttons" unique_id=1700000003]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture_normal = ExtResource("8_pause")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="SecondTimer" type="Timer" parent="." unique_id=1600000001]
 autostart = true

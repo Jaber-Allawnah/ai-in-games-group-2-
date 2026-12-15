@@ -7,8 +7,9 @@ const BUTTONS := "TextureRect/VBoxContainer/"
 
 
 func _ready() -> void:
-	MenuUtil.hook(get_node(BUTTONS + "Single Player"), _go.bind(GameState.SINGLE_PLAYER_COLOR))
-	MenuUtil.hook(get_node(BUTTONS + "Multiplayer"), _go.bind(GameState.MULTIPLAYER))
+	# Both start on the colour screen; GameState.mp_setup tells the next screens which mode it is.
+	MenuUtil.hook(get_node(BUTTONS + "Single Player"), _choose_color.bind(false))
+	MenuUtil.hook(get_node(BUTTONS + "Multiplayer"), _choose_color.bind(true))
 	MenuUtil.hook(get_node(BUTTONS + "How to Play"), _go.bind(GameState.HOW_TO_PLAY))
 	MenuUtil.hook(get_node(BUTTONS + "Settings"), _go.bind(GameState.SETTINGS))
 	MenuUtil.hook(get_node(BUTTONS + "Exit Game"), _go.bind(GameState.QUIT_CONFIRM))
@@ -16,3 +17,8 @@ func _ready() -> void:
 
 func _go(screen: String) -> void:
 	GameState.go_to(screen)
+
+
+func _choose_color(multiplayer_game: bool) -> void:
+	GameState.mp_setup = multiplayer_game
+	GameState.go_to(GameState.SINGLE_PLAYER_COLOR)

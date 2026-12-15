@@ -6,7 +6,7 @@ for the AI in Games course.
 ## Project Features
 
 - Single-player mode
-- Two-player mode (planned)
+- Two-player mode (host / join with a room code, same PC for now)
 - 3 levels that unlock one by one, with saved progress
 - AI-powered in-game assistant (text and voice)
 
@@ -53,6 +53,7 @@ Main menu → Single Player → choose astronaut → choose level → play → w
 - **Level progress:** only Level 1 is open at first; finishing a level unlocks the next one. Progress and volume are saved in `%APPDATA%\Godot\app_userdata\AI in Games - Group 2\settings.cfg`. Delete that file to reset.
 - **Adding a level:** add its path to `GameState.LEVELS` and set the previous level's `LevelEnd → next_level` to it. The last level's `next_level` is `res://scenes/UI/victory.tscn`.
 - **Music** (autoload `Music`, `scripts/music.gd`): menus play `gravity_turn_calm.mp3`, levels play `space_quest_intro.mp3`, with a crossfade between them. The music gets quieter while Astro talks or the microphone records.
+- **Multiplayer:** `NetworkManager` (autoload) opens and joins rooms; `scripts/multiplayer_level.gd` (on every level) adds the second astronaut; each game moves only its own astronaut (`player.gd`). The host decides deaths and level ends and tells both games, so they stay on the same level (`GameState.player_died()` / `player_reached_end()`). It is a race: each level is a round; each player has their own hearts (a death sends only that player back to the start; no hearts left = the other player wins the round). Levels swap in the multiplayer HUD (`scenes/UI/hud_multiplayer.tscn`, P1 = host, P2 = joining player). Flow: Multiplayer → colour → Hosting → pick any level → room code; the other player: Multiplayer → colour → type the code → Join game. Finishing a level shows a "Level complete!" popup with a 3-second countdown (`scenes/UI/level_complete.tscn`). To test: run two game windows (Debug → Customize Run Instances → Enable Multiple Instances, 2), Hosting in one, Join game with the code in the other.
 - **Pause** (button or Esc) and the **Astro chat** (AI button) open on top of the level and pause the game; both are created by `scripts/hud.gd`.
 
 ## AI Assistant Setup (required)

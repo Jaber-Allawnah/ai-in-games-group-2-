@@ -45,3 +45,16 @@ The main menu has Single Player, Multiplayer, How to Play, Settings and Exit gam
 In the Astro chat you can type a question and press Send or Enter, or press Speak, talk, and press Stop to ask with your voice.
 Astro answers in text and also reads the answer out loud.
 The game is paused while the Astro chat is open; press X or Esc to close it and continue playing.
+In multiplayer, both players first choose their astronaut color.
+In multiplayer, the host presses Hosting, picks any level (all levels are open in multiplayer), and gets a 5-letter room code.
+The other player types the room code and presses Join game, and both players start the level the host picked.
+For now multiplayer works with two game windows on the same computer.
+In multiplayer each player has their own 3 hearts; dying costs one heart and sends only that player back to the start of the level.
+In multiplayer, if a player loses all 3 hearts, the other player wins the round.
+In multiplayer the top bar shows both players: P1 (the host) on the left and P2 on the right, each with their hearts and alien heads.
+Multiplayer is a race: each level is a round, won by the player who reaches the green arrow first.
+After a round both players go to the next level together.
+The player who wins more rounds wins the race; if both win the same number of rounds, it is a draw.
+In multiplayer each player counts only the alien heads they collect themselves.
+The game does not pause in multiplayer.
+When level 1 or level 2 is finished, a Level complete popup appears and counts down 3, 2, 1 before the next level starts; after level 3 the win screen opens straight away.

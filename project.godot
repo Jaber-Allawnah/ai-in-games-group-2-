@@ -33,7 +33,7 @@ NetworkManager="*uid://vys3upkxpc5a"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep"
 
 [input]
 

@@ -18,7 +18,9 @@ func _on_body_entered(body: Node2D) -> void:
 	if not body.is_in_group("player"):
 		return
 	# Every node in the "hud" group gets add_alien() called (the HUD of this level).
-	get_tree().call_group("hud", "add_alien")
+	# true = our own astronaut took it. (In multiplayer the other player's astronaut also
+	# touches heads in our game: the head disappears for both, but it counts for them.)
+	get_tree().call_group("hud", "add_alien", body.is_multiplayer_authority())
 
 	# Hide the head and stop it from being collected again,
 	# but keep the node alive until the sound has finished playing.

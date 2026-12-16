@@ -29,6 +29,7 @@ SpeechToText="*uid://dum1bd7f8x0nr"
 GameState="*res://scripts/game_state.gd"
 Music="*res://scripts/music.gd"
 NetworkManager="*uid://vys3upkxpc5a"
+AIVoiceFeedback="*uid://dousdndpxhbs3"
 
 [display]
 

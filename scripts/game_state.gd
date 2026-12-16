@@ -138,6 +138,16 @@ func _celebrate(next: String, reporter_id: int, color: String, by_hearts := fals
 	level_finishing = true
 	var scene := get_tree().current_scene
 
+	# Astro automatic voice feedback.
+	if next == VICTORY:
+		if reporter_id == 0:
+			AIVoiceFeedback.on_game_won()
+		elif mp_rounds_won > mp_partner_rounds:
+			AIVoiceFeedback.on_game_won()
+	elif next in LEVELS:
+		if reporter_id == 0 or reporter_id == multiplayer.get_unique_id():
+			AIVoiceFeedback.on_level_completed()
+
 	if next not in LEVELS:
 		finish_level(next)
 		return
@@ -239,7 +249,7 @@ var mp_total_aliens := 0     # heads there were in all rounds
 ## Opens a room for selected_level. The host then waits on the room screen
 ## until the other player joins (see _on_room_joined).
 func start_multiplayer_host() -> void:
-	var error := NetworkManager.host_game()
+	var error: int = NetworkManager.host_game()
 
 	if error != OK:
 		push_warning("Could not start multiplayer host.")
@@ -247,7 +257,7 @@ func start_multiplayer_host() -> void:
 
 
 func join_multiplayer_game(room_code: String) -> void:
-	var error := NetworkManager.join_game(room_code)
+	var error: int = NetworkManager.join_game(room_code)
 
 	if error != OK:
 		push_warning("Could not connect to multiplayer host.")

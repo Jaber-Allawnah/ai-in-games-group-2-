@@ -52,7 +52,10 @@ func on_player_death(reason: String):
 		if _is_valid_tip(tip):
 			response = reason
 
-			if not reason.to_lower().contains(tip.to_lower()):
+			# The AI often repeats the reason in other words ("You should check the
+			# ceiling before flipping gravity."). Add its tip only if it says something new,
+			# otherwise Astro says the same advice twice.
+			if _adds_new_advice(reason, tip):
 				response += " " + tip
 
 		else:
@@ -66,6 +69,44 @@ func on_player_death(reason: String):
 		_speak_feedback(response)
 
 	is_processing = false
+
+
+## Small words that don't change the advice ("you should ...", "the", "and").
+const FILLER_WORDS := [
+	"you", "your", "should", "the", "a", "an", "and", "to", "of", "on", "in", "at",
+	"be", "is", "are", "it", "this", "that", "so", "always", "try", "make", "sure",
+	"can", "will", "just", "keep", "remember", "astronaut",
+]
+
+
+## True if at least half of the tip's real words are not already in the reason.
+func _adds_new_advice(reason: String, tip: String) -> bool:
+	var known := _advice_words(reason)
+	var words := _advice_words(tip)
+	if words.is_empty():
+		return false
+
+	var new_words := 0
+	for word in words:
+		if not known.has(word):
+			new_words += 1
+	return new_words * 2 >= words.size()
+
+
+## The words of a sentence in lower case, without punctuation, filler words or a
+## plural "s" ("jumps" and "jump" count as the same word).
+func _advice_words(text: String) -> Array:
+	var words := []
+	var regex := RegEx.create_from_string("[a-z]+")
+	for found in regex.search_all(text.to_lower()):
+		var word: String = found.get_string()
+		if word in FILLER_WORDS:
+			continue
+		if word.length() > 3 and word.ends_with("s"):
+			word = word.left(-1)
+		if not words.has(word):
+			words.append(word)
+	return words
 
 
 func _is_valid_tip(tip: String) -> bool:

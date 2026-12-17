@@ -122,9 +122,6 @@ func _is_valid_tip(tip: String) -> bool:
 	if tip == AIService.UNRELATED_RESPONSE:
 		return false
 
-	if tip == "Please wait, astronaut!":
-		return false
-
 	if tip == "AI is not ready yet.":
 		return false
 

@@ -58,9 +58,12 @@ func go_to(path: String) -> void:
 	menu_open = false
 	level_finishing = false
 	# Leaving a multiplayer game (main menu, win screen...): close the connection,
-	# so single player is offline again. "Soon", so our last message still reaches the other game.
+	# so single player is offline again.
 	if NetworkManager.is_online() and path not in LEVELS and path != MULTIPLAYER:
-		NetworkManager.disconnect_soon()
+		if path == VICTORY:
+			NetworkManager.disconnect_soon()  # "soon": our last message must still reach the other game
+		else:
+			NetworkManager.disconnect_from_game.call_deferred()
 	# Deferred: changing scene in the middle of a physics step or a button signal causes errors.
 	get_tree().change_scene_to_file.call_deferred(path)
 
@@ -230,6 +233,11 @@ var mp_lives := {}
 ## by the time it arrives (e.g. both players died at once), it is ignored.
 var _mp_load_id := 0
 
+## The last level (its _mp_load_id) that this game / the other game has finished loading (-1 = none).
+## Positions are only sent once both are the same, see mp_level_loaded().
+var _mp_my_loaded := -1
+var _mp_partner_loaded := -1
+
 ## true once the game is ending on purpose (win screen, game over),
 ## so the other game closing the connection is not treated as "the other player left".
 var _mp_ending := false
@@ -256,11 +264,13 @@ func start_multiplayer_host() -> void:
 		mp_message = "Can't host"
 
 
-func join_multiplayer_game(room_code: String) -> void:
-	var error: int = NetworkManager.join_game(room_code)
+## Returns OK if the connection was started (not yet connected), or an error.
+func join_multiplayer_game(room_code: String) -> Error:
+	var error: Error = NetworkManager.join_game(room_code)
 
 	if error != OK:
 		push_warning("Could not connect to multiplayer host.")
+	return error
 
 
 ## (host) The other player joined: both games start the level the host picked.
@@ -275,6 +285,8 @@ func _on_room_joined(peer_id: int) -> void:
 @rpc("authority", "reliable")
 func _mp_start_game(level: String) -> void:
 	_mp_load_id = 0
+	_mp_my_loaded = -1
+	_mp_partner_loaded = -1
 	_mp_ending = false
 	mp_message = ""
 	mp_rounds_won = 0
@@ -283,6 +295,29 @@ func _mp_start_game(level: String) -> void:
 	mp_aliens = 0
 	mp_total_aliens = 0
 	start_level(level)
+
+
+## Called by multiplayer_level.gd when this game has loaded the level.
+## The two games never load a level at exactly the same time. Godot sends each astronaut's
+## "address" in the level only once, so if the other game is not there yet, that message is
+## lost and the astronaut stays frozen on its screen for the whole level.
+## So each game says when it is ready, and the sending starts when both are.
+func mp_level_loaded() -> void:
+	_mp_my_loaded = _mp_load_id
+	_mp_partner_level_loaded.rpc(_mp_load_id)
+	_mp_start_sync_if_ready()
+
+
+## The other game has loaded level number `load_id` (maybe before us: then we remember it).
+@rpc("any_peer", "reliable")
+func _mp_partner_level_loaded(load_id: int) -> void:
+	_mp_partner_loaded = load_id
+	_mp_start_sync_if_ready()
+
+
+func _mp_start_sync_if_ready() -> void:
+	if _mp_my_loaded != -1 and _mp_my_loaded == _mp_partner_loaded:
+		get_tree().call_group("player", "start_sync", partner_id())
 
 
 ## Called by player.gd when this game's own astronaut dies.
@@ -379,6 +414,8 @@ func _mp_lost_heart(peer_id: int, lives_left: int) -> void:
 @rpc("authority", "call_local", "reliable")
 func _mp_next_level(next: String, reporter_id: int, color: String, by_hearts: bool) -> void:
 	_mp_load_id += 1
+	# The round is over: stop sending positions, the other game may leave this level before us.
+	get_tree().call_group("player", "stop_sync", partner_id())
 	if next not in LEVELS:
 		_mp_ending = true  # the win screen ends the multiplayer game
 	# Score the round.
@@ -450,6 +487,11 @@ func set_volume(bus: String, value: float) -> void:
 ## next time the game starts.
 func save_settings() -> void:
 	var config := ConfigFile.new()
+	# Another game window may have unlocked more levels since we started: keep the highest,
+	# otherwise changing the volume here would lock them again.
+	if config.load(SETTINGS_FILE) == OK:
+		var saved: int = config.get_value("progress", "unlocked_levels", 1)
+		unlocked_levels = clampi(maxi(unlocked_levels, saved), 1, LEVELS.size())
 	config.set_value("audio", "music", music_volume)
 	config.set_value("audio", "sfx", sfx_volume)
 	config.set_value("progress", "unlocked_levels", unlocked_levels)

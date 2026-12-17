@@ -8,6 +8,10 @@ func _ready() -> void:
 
 
 func _get_death_reason() -> String:
+	# A text typed in the Inspector wins; otherwise it is chosen from the node's name.
+	if not death_reason.strip_edges().is_empty():
+		return death_reason
+
 	var zone_name := str(name).to_lower()
 
 	if zone_name.contains("spikes"):
@@ -27,9 +31,6 @@ func _get_death_reason() -> String:
 
 	if zone_name.contains("pit") or zone_name == "killzone":
 		return "You fell off the platform. Time your jumps carefully."
-
-	if not death_reason.strip_edges().is_empty():
-		return death_reason
 
 	return "Avoid dangerous areas and watch where you move."
 

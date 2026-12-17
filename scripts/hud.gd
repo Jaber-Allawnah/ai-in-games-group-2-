@@ -32,10 +32,13 @@ func _ready() -> void:
 	_update_hearts()
 	_update_time_label()
 	second_timer.timeout.connect(_on_second_timer_timeout)
+	# No keyboard focus: a clicked button keeps the focus, and then Space (jump) presses it again.
 	if ai_button:
 		ai_button.pressed.connect(open_astro_chat)
+		ai_button.focus_mode = Control.FOCUS_NONE
 	if pause_button:
 		pause_button.pressed.connect(open_pause_menu)
+		pause_button.focus_mode = Control.FOCUS_NONE
 
 
 ## Called by alien_head.gd (through the "hud" group) when a head is collected.
@@ -108,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## The menu goes on its own CanvasLayer, so it stays on screen (not moved by the camera),
 ## and that layer keeps running while the game is paused (PROCESS_MODE_ALWAYS).
 func open_pause_menu() -> void:
-	if get_tree().paused or get_tree().current_scene.has_node("PauseLayer") or GameState.level_finishing:
+	if GameState.menu_open or GameState.level_finishing:
 		return
 	var layer := CanvasLayer.new()
 	layer.name = "PauseLayer"
@@ -129,7 +132,7 @@ func open_pause_menu() -> void:
 ## The chat is made once and then only hidden/shown, so the conversation and the
 ## loaded AI stay ready, and an answer that is still coming is not lost.
 func open_astro_chat() -> void:
-	if get_tree().paused or GameState.level_finishing:
+	if GameState.menu_open or GameState.level_finishing:
 		return
 	if astro_chat == null:
 		var layer := CanvasLayer.new()

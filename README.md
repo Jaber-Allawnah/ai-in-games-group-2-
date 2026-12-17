@@ -92,7 +92,7 @@ Put both files in the `models/` folder. The file names must match exactly:
 Start a level, press the **AI button** (robot, top right) and ask Astro a question.
 
 - If the embedding model is missing, the output log shows "Embedding Model not found!".
-- If the chat model is missing, Astro does not answer (no error is printed).
+- If the chat model is missing, the chat shows "Astro could not start" and the log shows "Astro will use fallback messages.".
 
 ## Voice Setup (talk to Astro)
 
@@ -136,7 +136,7 @@ A symlink warning on Windows is normal and can be ignored.
 
 Open the Astro chat in a level, press **Speak**, ask a question, then press **Stop**.
 
-- If speech is not recognised ("Could not recognize speech"), check steps 1–3:
+- If speech is not recognised (the chat says "Sorry, I couldn't hear that"), check steps 1–3:
   test with `py -3.11 scripts/transcribe.py some_recording.wav`.
 
 ## Development Rules

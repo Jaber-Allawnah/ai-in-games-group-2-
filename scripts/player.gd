@@ -75,6 +75,21 @@ func _setup_sync() -> void:
 	for path in [":position", ":gravity_flipped", "AnimatedSprite2D:flip_v", ":skin_color", ":anim"]:
 		_sync_property(config, path, SceneReplicationConfig.REPLICATION_MODE_ALWAYS)
 	synchronizer.replication_config = config
+	# Send to nobody until the other game has loaded the level (start_sync).
+	synchronizer.public_visibility = false
+
+
+## Multiplayer: both games have loaded the level, start sending to the other one
+## (called by GameState).
+func start_sync(peer_id: int) -> void:
+	if is_multiplayer_authority():
+		$MultiplayerSynchronizer.set_visibility_for(peer_id, true)
+
+
+## Multiplayer: the round is over, stop sending.
+func stop_sync(peer_id: int) -> void:
+	if is_multiplayer_authority():
+		$MultiplayerSynchronizer.set_visibility_for(peer_id, false)
 
 
 func _sync_property(config: SceneReplicationConfig, path: String, mode: int) -> void:
@@ -95,6 +110,9 @@ func _apply_skin(color: String) -> void:
 func _physics_process(delta: float) -> void:
 	# The other player's astronaut: its game moves it, we only show it.
 	if not is_multiplayer_authority():
+		# Nothing is sent during the countdown: stand still instead of walking on the spot.
+		if GameState.level_finishing:
+			_play_anim("idle")
 		return
 
 	# "Level complete!" countdown, or just died (waiting to restart): stand still.

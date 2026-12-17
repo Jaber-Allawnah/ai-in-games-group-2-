@@ -23,7 +23,8 @@ func speak(text: String):
 		return
 
 	DisplayServer.tts_stop()
-	DisplayServer.tts_speak(text, voice_id, 100, 1.0, 1.0)
+	# The Sound slider in Settings also controls Astro's voice (0 to 100).
+	DisplayServer.tts_speak(text, voice_id, roundi(GameState.sfx_volume * 100), 1.0, 1.0)
 
 
 func stop():

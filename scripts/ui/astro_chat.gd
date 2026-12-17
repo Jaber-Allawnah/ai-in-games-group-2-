@@ -48,13 +48,19 @@ func open() -> void:
 
 func close_chat() -> void:
 	if SpeechToText.is_recording:
-		SpeechToText.stop_recording()  # stop the microphone; the result is not needed
+		SpeechToText.cancel_recording()
 		mic_label.text = "Speak"
 		busy = false
 		_set_buttons(true)
 	TextToSpeech.stop()
 	hide()
 	closed.emit()
+
+
+## The level closed while we were listening (in multiplayer the other player can finish it):
+## turn the microphone off, otherwise it stays on and the music stays quiet.
+func _exit_tree() -> void:
+	SpeechToText.cancel_recording()
 
 
 ## Esc closes the chat. _input (not _unhandled_input) so it works while typing.
@@ -88,7 +94,9 @@ func _on_mic_pressed() -> void:
 		if busy or not ai_ready:
 			return
 		TextToSpeech.stop()
-		SpeechToText.start_recording()
+		if not SpeechToText.start_recording():
+			answer_label.text = "One moment, astronaut! Press Speak again in a few seconds."
+			return
 		busy = true
 		_set_buttons(false)
 		_enable(mic_button, true)  # still needed to stop

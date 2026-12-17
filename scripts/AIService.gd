@@ -3,6 +3,9 @@ extends Node
 var chat
 var is_ready = false
 var is_busy = false
+var is_loading = false
+
+signal loading_finished
 
 const MODEL_PATH = "res://models/qwen2.5-0.5b-instruct-q4_k_m.gguf"
 
@@ -57,9 +60,16 @@ func initialize():
 	if is_ready:
 		return true
 
+	# Already loading (the voice feedback starts it when the game opens):
+	# wait for that one instead of loading the 490 MB model a second time.
+	if is_loading:
+		await loading_finished
+		return is_ready
+
 	if not FileAccess.file_exists(MODEL_PATH):
 		return false
 
+	is_loading = true
 	chat = await NobodyWhoChat.create(
 		ProjectSettings.globalize_path(MODEL_PATH),
 		{
@@ -68,11 +78,10 @@ func initialize():
 		}
 	)
 
-	if chat == null:
-		return false
-
-	is_ready = true
-	return true
+	is_loading = false
+	is_ready = chat != null
+	loading_finished.emit()
+	return is_ready
 
 
 func is_unknown_topic(question: String) -> bool:
@@ -89,9 +98,6 @@ func ask(question: String):
 	if not is_ready:
 		return "AI is not ready yet."
 
-	if is_busy:
-		return "Please wait, astronaut!"
-
 	if question.strip_edges().is_empty():
 		return "Ask me a question, astronaut!"
 
@@ -101,6 +107,10 @@ func ask(question: String):
 	if is_unknown_topic(question):
 		print("Unknown information detected: ", question)
 		return UNKNOWN_RESPONSE
+
+	# Still answering something else (e.g. a tip after a death): wait, so the question is not lost.
+	while is_busy:
+		await get_tree().process_frame
 
 	is_busy = true
 

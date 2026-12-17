@@ -22,14 +22,26 @@ func _ready():
 	add_child(microphone)
 
 
-func start_recording():
+## Returns false if it could not start (the last recording is still being turned into text).
+func start_recording() -> bool:
 	if is_recording or is_transcribing:
-		return
+		return false
 
 	microphone.play()
 	record_effect.set_recording_active(true)
 	is_recording = true
 	print("Recording started...")
+	return true
+
+
+## Stops the microphone and throws the recording away (no speech-to-text).
+func cancel_recording() -> void:
+	if not is_recording:
+		return
+
+	record_effect.set_recording_active(false)
+	microphone.stop()
+	is_recording = false
 
 
 func stop_recording():

@@ -31,7 +31,7 @@ To win the game, finish all 3 levels.
 Astro is the AI assistant for the game.
 The player can ask Astro for help using the AI button at the top of the screen.
 Press Esc or the pause button at the top right to pause the game; press Resume or Esc to continue.
-The music and sound volume can be changed in Settings from the main menu.
+The music and sound volume can be changed in Settings from the main menu; the sound slider also changes Astro's voice.
 At first only level 1 is unlocked.
 Level 2 is locked until level 1 is finished, and level 3 is locked until level 2 is finished.
 The game saves progress automatically: finished levels stay unlocked and can be played again.

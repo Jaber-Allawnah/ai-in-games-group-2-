@@ -12,6 +12,7 @@ const BUTTONS := "VBoxContainer/"
 @onready var room_code_input: LineEdit = $LineEdit
 @onready var room_code_label: Label = $Label4
 @onready var status_label: Label = $Label3
+@onready var _subtitle: String = $Label2.text  # the normal text, before "hosting level ..."
 
 
 func _ready() -> void:
@@ -52,9 +53,13 @@ func _on_join_pressed() -> void:
 		status_label.text = "Enter 5 letters"
 		return
 
+	# Joining closes a room we were hosting, so its code no longer works: stop showing it.
+	room_code_label.text = "-----"
+	$Label2.text = _subtitle
 	status_label.text = "Connecting..."
 	# If the code is right, the host sends its level and the game starts (GameState._mp_start_game).
-	GameState.join_multiplayer_game(code)
+	if GameState.join_multiplayer_game(code) != OK:
+		status_label.text = "Can't connect"
 
 
 ## No host answered (wrong PC, or nobody is hosting).
@@ -79,3 +84,9 @@ func _on_copy_code_pressed() -> void:
 ## Back to the colour screen. Leaving also closes a room we host (GameState.go_to).
 func _on_back_pressed() -> void:
 	GameState.go_to(GameState.SINGLE_PLAYER_COLOR)
+
+
+## Esc goes back, like on the other screens.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_on_back_pressed()
